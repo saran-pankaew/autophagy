@@ -1,3 +1,7 @@
 fitpar-cli-2.8.2
 # Local tools/data (contains files over GitHub size limit)
 tools/
+
+# Development folders
+analysis/dev
+model/dev

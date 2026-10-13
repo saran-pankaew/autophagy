@@ -13,113 +13,113 @@
 <polygon fill="none" stroke="#e34948" stroke-dasharray="5,2" points="8,-8 8,-266.5 169,-266.5 169,-8 8,-8"/>
 <text xml:space="preserve" text-anchor="middle" x="88.5" y="-247.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00" fill="#e34948">oscillator SCC</text>
 </g>
-<!-- MTOR&#45;&gt;ULK1 -->
+<!-- FKBP8&#45;&gt;MTOR -->
 <g id="edge1" class="edge">
+<title>FKBP8&#45;&gt;MTOR</title>
+<path fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" d="M125.55,-214.8C124.77,-209.85 123.79,-203.68 122.95,-198.33"/>
+<polygon fill="#c0392b" fill-opacity="0.117647" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="119.09,-196.35 126.01,-195.26 126.22,-196.64 119.31,-197.73 119.09,-196.35"/>
+<polyline fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="122.44,-195.11 122.99,-198.57"/>
+</g>
+<!-- MTOR&#45;&gt;ULK1 -->
+<g id="edge2" class="edge">
 <title>MTOR&#45;&gt;ULK1</title>
-<path fill="none" stroke="#c0392b" stroke-width="2.2" d="M124.56,-214.8C119.19,-209.57 112.43,-202.98 106.73,-197.43"/>
-<polygon fill="#c0392b" stroke="#c0392b" stroke-width="2.2" points="102.7,-198.39 107.58,-193.37 108.59,-194.35 103.7,-199.37 102.7,-198.39"/>
-<polyline fill="none" stroke="#c0392b" stroke-width="2.2" points="104.64,-195.39 107.15,-197.84"/>
+<path fill="none" stroke="#c0392b" stroke-width="2.2" d="M111.56,-174.8C106.19,-169.57 99.43,-162.98 93.73,-157.43"/>
+<polygon fill="#c0392b" stroke="#c0392b" stroke-width="2.2" points="89.7,-158.39 94.58,-153.37 95.59,-154.35 90.7,-159.37 89.7,-158.39"/>
+<polyline fill="none" stroke="#c0392b" stroke-width="2.2" points="91.64,-155.39 94.15,-157.84"/>
 </g>
 <!-- ULK1&#45;&gt;PRKA -->
-<g id="edge7" class="edge">
-<title>ULK1&#45;&gt;PRKA</title>
-<path fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" d="M91.41,-174.8C90.82,-169.85 90.72,-163.68 91.11,-158.33"/>
-<polygon fill="#c0392b" fill-opacity="0.117647" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="87.87,-155.48 94.84,-156.14 94.7,-157.54 87.73,-156.87 87.87,-155.48"/>
-<polyline fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="91.42,-155.11 91.08,-158.6"/>
-</g>
-<!-- TSC2&#45;&gt;RHEB -->
-<g id="edge2" class="edge">
-<title>TSC2&#45;&gt;RHEB</title>
-<path fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" d="M61.88,-94.8C73.19,-89.29 87.6,-82.27 99.36,-76.54"/>
-<polygon fill="#c0392b" fill-opacity="0.117647" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="100.13,-72.27 103.2,-78.57 101.94,-79.18 98.87,-72.89 100.13,-72.27"/>
-<polyline fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="102.29,-75.11 99.15,-76.65"/>
-</g>
-<!-- RHEB&#45;&gt;MTOR -->
-<g id="edge9" class="edge">
-<title>RHEB&#45;&gt;MTOR</title>
-<path fill="none" stroke="#2f8f4e" stroke-width="2.2" d="M129.05,-74.99C133.52,-80.6 138.64,-88.21 141,-96 152.35,-133.48 144.79,-179.91 138.95,-205.28"/>
-<polygon fill="#2f8f4e" stroke="#2f8f4e" stroke-width="2.2" points="136.64,-204.44 137.34,-211.83 141.39,-205.62 136.64,-204.44"/>
-</g>
-<!-- RHEB&#45;&gt;FKBP8 -->
 <g id="edge10" class="edge">
-<title>RHEB&#45;&gt;FKBP8</title>
-<path fill="none" stroke="#c0392b" stroke-width="2.2" d="M122.45,-54.8C123.23,-49.85 124.21,-43.68 125.05,-38.33"/>
-<polygon fill="#c0392b" stroke="#c0392b" stroke-width="2.2" points="121.93,-35.65 128.85,-36.75 128.63,-38.13 121.71,-37.04 121.93,-35.65"/>
-<polyline fill="none" stroke="#c0392b" stroke-width="2.2" points="125.5,-35.51 124.95,-38.97"/>
-</g>
-<!-- RPTOR&#45;&gt;MTOR -->
-<g id="edge3" class="edge">
-<title>RPTOR&#45;&gt;MTOR</title>
-<path fill="none" stroke="#2f8f4e" stroke-width="2.2" d="M115.86,-115.05C120.26,-120.68 125.38,-128.3 128,-136 135.73,-158.7 136.25,-186.56 135.48,-204.77"/>
-<polygon fill="#2f8f4e" stroke="#2f8f4e" stroke-width="2.2" points="133.04,-204.5 135.08,-211.64 137.94,-204.79 133.04,-204.5"/>
+<title>ULK1&#45;&gt;PRKA</title>
+<path fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" d="M78.41,-134.8C77.82,-129.85 77.72,-123.68 78.11,-118.33"/>
+<polygon fill="#c0392b" fill-opacity="0.117647" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="74.87,-115.48 81.84,-116.14 81.7,-117.54 74.73,-116.87 74.87,-115.48"/>
+<polyline fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="78.42,-115.11 78.08,-118.6"/>
 </g>
 <!-- PRKA&#45;&gt;ULK1 -->
-<g id="edge6" class="edge">
+<g id="edge5" class="edge">
 <title>PRKA&#45;&gt;ULK1</title>
-<path fill="none" stroke="#2f8f4e" stroke-width="0.6" stroke-opacity="0.117647" d="M98.58,-155.11C99.02,-158.74 99.19,-163.04 99.1,-167.2"/>
-<polygon fill="#2f8f4e" fill-opacity="0.117647" stroke="#2f8f4e" stroke-width="0.6" stroke-opacity="0.117647" points="96.68,-166.75 98.65,-173.9 101.56,-167.07 96.68,-166.75"/>
+<path fill="none" stroke="#2f8f4e" stroke-width="0.6" stroke-opacity="0.117647" d="M85.58,-115.11C86.02,-118.74 86.19,-123.04 86.1,-127.2"/>
+<polygon fill="#2f8f4e" fill-opacity="0.117647" stroke="#2f8f4e" stroke-width="0.6" stroke-opacity="0.117647" points="83.68,-126.75 85.65,-133.9 88.56,-127.07 83.68,-126.75"/>
+</g>
+<!-- PRKA&#45;&gt;RPTOR -->
+<g id="edge3" class="edge">
+<title>PRKA&#45;&gt;RPTOR</title>
+<path fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" d="M88.29,-94.8C91.81,-89.67 96.22,-83.22 99.98,-77.72"/>
+<polygon fill="#c0392b" fill-opacity="0.117647" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="98.48,-73.72 104.26,-77.67 103.47,-78.82 97.69,-74.87 98.48,-73.72"/>
+<polyline fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="101.76,-75.11 99.79,-78"/>
 </g>
 <!-- PRKA&#45;&gt;TSC2 -->
 <g id="edge4" class="edge">
 <title>PRKA&#45;&gt;TSC2</title>
-<path fill="none" stroke="#2f8f4e" stroke-width="0.6" stroke-opacity="0.117647" d="M82.41,-134.8C76.15,-130.23 68.46,-124.61 61.55,-119.55"/>
-<polygon fill="#2f8f4e" fill-opacity="0.117647" stroke="#2f8f4e" stroke-width="0.6" stroke-opacity="0.117647" points="63.3,-117.8 56.21,-115.65 60.41,-121.76 63.3,-117.8"/>
+<path fill="none" stroke="#2f8f4e" stroke-width="0.6" stroke-opacity="0.117647" d="M72.56,-94.8C68.15,-90.51 62.8,-85.29 57.87,-80.49"/>
+<polygon fill="#2f8f4e" fill-opacity="0.117647" stroke="#2f8f4e" stroke-width="0.6" stroke-opacity="0.117647" points="59.73,-78.88 53,-75.75 56.31,-82.39 59.73,-78.88"/>
 </g>
-<!-- PRKA&#45;&gt;RPTOR -->
-<g id="edge5" class="edge">
-<title>PRKA&#45;&gt;RPTOR</title>
-<path fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" d="M98.15,-134.8C99.84,-129.85 101.95,-123.68 103.78,-118.33"/>
-<polygon fill="#c0392b" fill-opacity="0.117647" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="101.34,-114.64 107.97,-116.91 107.51,-118.23 100.89,-115.97 101.34,-114.64"/>
-<polyline fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="104.88,-115.11 103.75,-118.43"/>
-</g>
-<!-- FKBP8&#45;&gt;MTOR -->
+<!-- RPTOR&#45;&gt;MTOR -->
 <g id="edge8" class="edge">
-<title>FKBP8&#45;&gt;MTOR</title>
-<path fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" d="M137.98,-35.14C143.73,-40.58 150.33,-47.97 154,-56 162.93,-75.55 160,-82.5 160,-104 160,-146 160,-146 160,-146 160,-170.62 148.19,-197.48 140.49,-212.38"/>
-<polygon fill="#c0392b" fill-opacity="0.117647" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="142.44,-216.2 136.24,-212.95 136.89,-211.71 143.09,-214.96 142.44,-216.2"/>
-<polyline fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="139.01,-215.19 140.64,-212.1"/>
+<title>RPTOR&#45;&gt;MTOR</title>
+<path fill="none" stroke="#2f8f4e" stroke-width="2.2" d="M110.53,-75.12C112.07,-81.03 113.94,-88.91 115,-96 118.52,-119.48 119.97,-146.8 120.58,-164.69"/>
+<polygon fill="#2f8f4e" stroke="#2f8f4e" stroke-width="2.2" points="118.13,-164.7 120.77,-171.63 123.02,-164.56 118.13,-164.7"/>
+</g>
+<!-- TSC2&#45;&gt;RHEB -->
+<g id="edge9" class="edge">
+<title>TSC2&#45;&gt;RHEB</title>
+<path fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" d="M65.03,-54.8C78.33,-49.25 95.32,-42.15 109.1,-36.4"/>
+<polygon fill="#c0392b" fill-opacity="0.117647" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="110.18,-32.15 112.88,-38.61 111.59,-39.15 108.89,-32.69 110.18,-32.15"/>
+<polyline fill="none" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.117647" points="112.17,-35.11 108.94,-36.46"/>
+</g>
+<!-- RHEB&#45;&gt;FKBP8 -->
+<g id="edge6" class="edge">
+<title>RHEB&#45;&gt;FKBP8</title>
+<path fill="none" stroke="#c0392b" stroke-width="2.2" d="M139.01,-34.81C146.57,-48.93 160,-77.74 160,-104 160,-146 160,-146 160,-146 160,-167.5 162.93,-174.45 154,-194 150.85,-200.9 145.53,-207.33 140.45,-212.45"/>
+<polygon fill="#c0392b" stroke="#c0392b" stroke-width="2.2" points="141.21,-216.6 136.32,-211.59 137.32,-210.61 142.21,-215.62 141.21,-216.6"/>
+<polyline fill="none" stroke="#c0392b" stroke-width="2.2" points="138.26,-214.58 140.77,-212.14"/>
+</g>
+<!-- RHEB&#45;&gt;MTOR -->
+<g id="edge7" class="edge">
+<title>RHEB&#45;&gt;MTOR</title>
+<path fill="none" stroke="#2f8f4e" stroke-width="2.2" d="M136.7,-35.1C138.3,-40.99 140.18,-48.88 141,-56 145.5,-95.12 134.49,-140.61 127.08,-165.45"/>
+<polygon fill="#2f8f4e" stroke="#2f8f4e" stroke-width="2.2" points="124.83,-164.44 125.08,-171.85 129.51,-165.9 124.83,-164.44"/>
+</g>
+<!-- FKBP8 -->
+<g id="node1" class="node">
+<title>FKBP8</title>
+<path fill="#2369bd" stroke="#2369bd" stroke-width="2.4" d="M148,-234C148,-234 106,-234 106,-234 103,-234 100,-231 100,-228 100,-228 100,-222 100,-222 100,-219 103,-216 106,-216 106,-216 148,-216 148,-216 151,-216 154,-219 154,-222 154,-222 154,-228 154,-228 154,-231 151,-234 148,-234"/>
+<text xml:space="preserve" text-anchor="middle" x="127" y="-221.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">FKBP8</text>
 </g>
 <!-- MTOR -->
-<g id="node1" class="node">
+<g id="node2" class="node">
 <title>MTOR</title>
-<path fill="#a9373b" stroke="#a9373b" stroke-width="2.4" d="M155,-234C155,-234 113,-234 113,-234 110,-234 107,-231 107,-228 107,-228 107,-222 107,-222 107,-219 110,-216 113,-216 113,-216 155,-216 155,-216 158,-216 161,-219 161,-222 161,-222 161,-228 161,-228 161,-231 158,-234 155,-234"/>
-<text xml:space="preserve" text-anchor="middle" x="134" y="-221.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">MTOR</text>
+<path fill="#a9373b" stroke="#a9373b" stroke-width="2.4" d="M142,-194C142,-194 100,-194 100,-194 97,-194 94,-191 94,-188 94,-188 94,-182 94,-182 94,-179 97,-176 100,-176 100,-176 142,-176 142,-176 145,-176 148,-179 148,-182 148,-182 148,-188 148,-188 148,-191 145,-194 142,-194"/>
+<text xml:space="preserve" text-anchor="middle" x="121" y="-181.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">MTOR</text>
 </g>
 <!-- ULK1 -->
-<g id="node2" class="node">
-<title>ULK1</title>
-<path fill="#2369bd" stroke="#2369bd" stroke-width="2.4" d="M116,-194C116,-194 74,-194 74,-194 71,-194 68,-191 68,-188 68,-188 68,-182 68,-182 68,-179 71,-176 74,-176 74,-176 116,-176 116,-176 119,-176 122,-179 122,-182 122,-182 122,-188 122,-188 122,-191 119,-194 116,-194"/>
-<text xml:space="preserve" text-anchor="middle" x="95" y="-181.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">ULK1</text>
-</g>
-<!-- TSC2 -->
 <g id="node3" class="node">
-<title>TSC2</title>
-<path fill="#2369bd" stroke="#2369bd" stroke-width="2.4" d="M64,-114C64,-114 22,-114 22,-114 19,-114 16,-111 16,-108 16,-108 16,-102 16,-102 16,-99 19,-96 22,-96 22,-96 64,-96 64,-96 67,-96 70,-99 70,-102 70,-102 70,-108 70,-108 70,-111 67,-114 64,-114"/>
-<text xml:space="preserve" text-anchor="middle" x="43" y="-101.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">TSC2</text>
+<title>ULK1</title>
+<path fill="#2369bd" stroke="#2369bd" stroke-width="2.4" d="M103,-154C103,-154 61,-154 61,-154 58,-154 55,-151 55,-148 55,-148 55,-142 55,-142 55,-139 58,-136 61,-136 61,-136 103,-136 103,-136 106,-136 109,-139 109,-142 109,-142 109,-148 109,-148 109,-151 106,-154 103,-154"/>
+<text xml:space="preserve" text-anchor="middle" x="82" y="-141.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">ULK1</text>
 </g>
-<!-- RHEB -->
+<!-- PRKA -->
 <g id="node4" class="node">
-<title>RHEB</title>
-<path fill="#a9373b" stroke="#a9373b" stroke-width="2.4" d="M142,-74C142,-74 100,-74 100,-74 97,-74 94,-71 94,-68 94,-68 94,-62 94,-62 94,-59 97,-56 100,-56 100,-56 142,-56 142,-56 145,-56 148,-59 148,-62 148,-62 148,-68 148,-68 148,-71 145,-74 142,-74"/>
-<text xml:space="preserve" text-anchor="middle" x="121" y="-61.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">RHEB</text>
+<title>PRKA</title>
+<path fill="#2369bd" stroke="#2369bd" stroke-width="2.4" d="M103,-114C103,-114 61,-114 61,-114 58,-114 55,-111 55,-108 55,-108 55,-102 55,-102 55,-99 58,-96 61,-96 61,-96 103,-96 103,-96 106,-96 109,-99 109,-102 109,-102 109,-108 109,-108 109,-111 106,-114 103,-114"/>
+<text xml:space="preserve" text-anchor="middle" x="82" y="-101.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">PRKA</text>
 </g>
 <!-- RPTOR -->
 <g id="node5" class="node">
 <title>RPTOR</title>
-<path fill="#a9373b" stroke="#a9373b" stroke-width="2.4" d="M129,-114C129,-114 87,-114 87,-114 84,-114 81,-111 81,-108 81,-108 81,-102 81,-102 81,-99 84,-96 87,-96 87,-96 129,-96 129,-96 132,-96 135,-99 135,-102 135,-102 135,-108 135,-108 135,-111 132,-114 129,-114"/>
-<text xml:space="preserve" text-anchor="middle" x="108" y="-101.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">RPTOR</text>
+<path fill="#a9373b" stroke="#a9373b" stroke-width="2.4" d="M129,-74C129,-74 87,-74 87,-74 84,-74 81,-71 81,-68 81,-68 81,-62 81,-62 81,-59 84,-56 87,-56 87,-56 129,-56 129,-56 132,-56 135,-59 135,-62 135,-62 135,-68 135,-68 135,-71 132,-74 129,-74"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-61.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">RPTOR</text>
 </g>
-<!-- PRKA -->
+<!-- TSC2 -->
 <g id="node6" class="node">
-<title>PRKA</title>
-<path fill="#2369bd" stroke="#2369bd" stroke-width="2.4" d="M116,-154C116,-154 74,-154 74,-154 71,-154 68,-151 68,-148 68,-148 68,-142 68,-142 68,-139 71,-136 74,-136 74,-136 116,-136 116,-136 119,-136 122,-139 122,-142 122,-142 122,-148 122,-148 122,-151 119,-154 116,-154"/>
-<text xml:space="preserve" text-anchor="middle" x="95" y="-141.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">PRKA</text>
+<title>TSC2</title>
+<path fill="#2369bd" stroke="#2369bd" stroke-width="2.4" d="M64,-74C64,-74 22,-74 22,-74 19,-74 16,-71 16,-68 16,-68 16,-62 16,-62 16,-59 19,-56 22,-56 22,-56 64,-56 64,-56 67,-56 70,-59 70,-62 70,-62 70,-68 70,-68 70,-71 67,-74 64,-74"/>
+<text xml:space="preserve" text-anchor="middle" x="43" y="-61.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">TSC2</text>
 </g>
-<!-- FKBP8 -->
+<!-- RHEB -->
 <g id="node7" class="node">
-<title>FKBP8</title>
-<path fill="#2369bd" stroke="#2369bd" stroke-width="2.4" d="M148,-34C148,-34 106,-34 106,-34 103,-34 100,-31 100,-28 100,-28 100,-22 100,-22 100,-19 103,-16 106,-16 106,-16 148,-16 148,-16 151,-16 154,-19 154,-22 154,-22 154,-28 154,-28 154,-31 151,-34 148,-34"/>
-<text xml:space="preserve" text-anchor="middle" x="127" y="-21.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">FKBP8</text>
+<title>RHEB</title>
+<path fill="#a9373b" stroke="#a9373b" stroke-width="2.4" d="M155,-34C155,-34 113,-34 113,-34 110,-34 107,-31 107,-28 107,-28 107,-22 107,-22 107,-19 110,-16 113,-16 113,-16 155,-16 155,-16 158,-16 161,-19 161,-22 161,-22 161,-28 161,-28 161,-31 158,-34 155,-34"/>
+<text xml:space="preserve" text-anchor="middle" x="134" y="-21.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">RHEB</text>
 </g>
 </g>
 </svg>
