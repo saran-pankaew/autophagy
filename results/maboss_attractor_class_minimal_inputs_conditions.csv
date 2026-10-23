@@ -1,0 +1,6 @@
+condition,phenotype,inputs_on
+P1_AA_Starvation,P1,AA_Starvation
+P2_O_stress,P2,O_stress
+P2_Glucose_starv,P2,Glucose_starv
+P3_no_input,P3,none
+P4_Growth_factor,P4,Growth_factor

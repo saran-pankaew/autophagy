@@ -69,6 +69,15 @@ def save_fig(fig, name):
     fig.savefig(_path(name, "png"), dpi=DPI, bbox_inches="tight")
 
 
+def save_gif(anim, name, fps=20, dpi=100):
+    """Write a matplotlib animation as a GIF and return its path."""
+    from matplotlib.animation import PillowWriter
+
+    path = _path(name, "gif")
+    anim.save(path, writer=PillowWriter(fps=fps), dpi=dpi)
+    return path
+
+
 @contextmanager
 def save_shown(name):
     """Save the figure a library function shows itself (and does not return) under `name`."""
