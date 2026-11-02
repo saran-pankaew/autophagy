@@ -1,7 +1,13 @@
-fitpar-cli-2.8.2
 # Local tools/data (contains files over GitHub size limit)
 tools/
+
+# Raw figures for the manuscript
+figures/
+
+# Folder for explaining the Boolean modeling and MaBoSS concepts
+explain/
 
 # Development folders
 analysis/dev
 model/dev
+plots/dev
