@@ -1,0 +1,4 @@
+# parity: !(A | !B), !!C, implicit inputs A and C, longer path A->D->B->T ignored
+T, !(A | !B) | !!C
+B, D
+D, A

@@ -1,0 +1,6 @@
+# chain: path length 1..4 and sign products along a line
+N1, N1
+N2, !N1
+N3, N2
+N4, !N3
+N5, N4

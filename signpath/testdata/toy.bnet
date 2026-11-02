@@ -1,0 +1,12 @@
+# toy: dedup, constants, multigraph, bracket negation, unreachable nodes
+targets, factors
+
+A,  A
+B,  A
+C,  !A
+D,  B & C | B
+T,  D | X & 1
+X,  Y & !Y
+Y,  Y
+K,  1
+Z,  !(T & !K)

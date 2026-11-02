@@ -1,0 +1,9 @@
+source_node,classification,path_length,net_signs,paths
+A,Ambiguous,3,+1;-1,A-(+)->B-(+)->D-(+)->T;A-(-)->C-(+)->D-(+)->T
+B,Activator,2,+1,B-(+)->D-(+)->T
+C,Activator,2,+1,C-(+)->D-(+)->T
+D,Activator,1,+1,D-(+)->T
+K,Unreachable,,,
+X,Activator,1,+1,X-(+)->T
+Y,Ambiguous,2,+1;-1,Y-(+)->X-(+)->T;Y-(-)->X-(+)->T
+Z,Unreachable,,,

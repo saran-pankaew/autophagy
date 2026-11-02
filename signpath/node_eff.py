@@ -1,0 +1,247 @@
+"""Fast Python interface and data structures for signpath analysis.
+
+Provides the NodeEff struct and NodeEffDict for sub-microsecond O(1) lookups
+of Boolean network shortest-path classifications and metrics.
+"""
+
+from __future__ import annotations
+
+import csv
+import subprocess
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple, Union
+
+
+class NodeEff(Tuple[str, str, Optional[int], Tuple[int, ...], Tuple[str, ...]]):
+    """Immutable struct storing signed shortest-path influence of a source node.
+
+    Fields:
+        source_node: Name of the regulator / source node.
+        classification: One of 'Activator', 'Repressor', 'Ambiguous', 'Unreachable'.
+        path_length: Shortest directed distance (edge count) to target, or None if unreachable.
+        net_signs: Tuple of path signs (+1, -1) encountered among shortest paths.
+        paths: Tuple of signed shortest paths formatted as 'A-(+)->B-(-)->Target'.
+    """
+
+    __slots__ = ()
+
+    def __new__(
+        cls,
+        source_node: str,
+        classification: str,
+        path_length: Optional[int] = None,
+        net_signs: Sequence[int] = (),
+        paths: Sequence[str] = (),
+    ) -> "NodeEff":
+        return super().__new__(
+            cls,
+            (
+                source_node,
+                classification,
+                path_length,
+                tuple(net_signs),
+                tuple(paths),
+            ),
+        )
+
+    @property
+    def source_node(self) -> str:
+        return self[0]
+
+    @property
+    def classification(self) -> str:
+        return self[1]
+
+    @property
+    def path_length(self) -> Optional[int]:
+        return self[2]
+
+    @property
+    def net_signs(self) -> Tuple[int, ...]:
+        return self[3]
+
+    @property
+    def paths(self) -> Tuple[str, ...]:
+        return self[4]
+
+    def __str__(self) -> str:
+        """String representation directly yields classification for ergonomic printing."""
+        return self.classification
+
+    def __repr__(self) -> str:
+        return (
+            f"NodeEff(source_node={self.source_node!r}, "
+            f"classification={self.classification!r}, "
+            f"path_length={self.path_length}, "
+            f"net_signs={self.net_signs}, "
+            f"n_paths={len(self.paths)})"
+        )
+
+    def __eq__(self, other: object) -> bool:
+        """Allow direct string comparison, e.g. eff['MTOR'] == 'Repressor'."""
+        if isinstance(other, str):
+            return self.classification == other
+        return tuple.__eq__(self, other)
+
+    __hash__ = tuple.__hash__
+
+
+class NodeEffDict(Dict[str, NodeEff]):
+    """High-performance mapping from node name to NodeEff with helper aggregations."""
+
+    @property
+    def activators(self) -> List[str]:
+        """List of node names classified as Activators."""
+        return [k for k, v in self.items() if v.classification == "Activator"]
+
+    @property
+    def repressors(self) -> List[str]:
+        """List of node names classified as Repressors."""
+        return [k for k, v in self.items() if v.classification == "Repressor"]
+
+    @property
+    def ambiguous(self) -> List[str]:
+        """List of node names classified as Ambiguous."""
+        return [k for k, v in self.items() if v.classification == "Ambiguous"]
+
+    @property
+    def unreachable(self) -> List[str]:
+        """List of node names classified as Unreachable."""
+        return [k for k, v in self.items() if v.classification == "Unreachable"]
+
+    def by_classification(self, classification: str) -> Dict[str, NodeEff]:
+        """Filter mapping to only nodes matching the given classification."""
+        return {k: v for k, v in self.items() if v.classification == classification}
+
+    def summary(self) -> Dict[str, int]:
+        """Return counts per classification class."""
+        counts = {"Activator": 0, "Repressor": 0, "Ambiguous": 0, "Unreachable": 0}
+        for v in self.values():
+            counts[v.classification] = counts.get(v.classification, 0) + 1
+        return counts
+
+    def to_dataframe(self):
+        """Convert to pandas DataFrame indexed by source_node."""
+        try:
+            import pandas as pd
+        except ImportError:
+            raise ImportError("pandas is required for to_dataframe(). Install pandas or use dict directly.")
+
+        records = [
+            {
+                "source_node": v.source_node,
+                "classification": v.classification,
+                "path_length": v.path_length,
+                "net_signs": ";".join(f"{s:+d}" for s in v.net_signs) if v.net_signs else "",
+                "n_paths": len(v.paths),
+                "paths": ";".join(v.paths) if v.paths else "",
+            }
+            for v in self.values()
+        ]
+        return pd.DataFrame(records).set_index("source_node")
+
+
+def load_node_effects(csv_path: Union[str, Path]) -> NodeEffDict:
+    """Load a signpath CSV output into a NodeEffDict.
+
+    Args:
+        csv_path: Path to CSV output file generated by signpath.
+
+    Returns:
+        NodeEffDict mapping node names to NodeEff structs.
+    """
+    path = Path(csv_path)
+    if not path.is_file():
+        raise FileNotFoundError(f"Signpath CSV file not found: {path}")
+
+    res = NodeEffDict()
+    with path.open("r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            node = row["source_node"]
+            cls_name = row["classification"]
+            pl_str = row.get("path_length", "").strip()
+            path_len = int(pl_str) if pl_str else None
+
+            ns_str = row.get("net_signs", "").strip()
+            if ns_str:
+                net_signs = tuple(int(s) for s in ns_str.split(";"))
+            else:
+                net_signs = ()
+
+            p_str = row.get("paths", "").strip()
+            paths = tuple(p_str.split(";")) if p_str else ()
+
+            res[node] = NodeEff(
+                source_node=node,
+                classification=cls_name,
+                path_length=path_len,
+                net_signs=net_signs,
+                paths=paths,
+            )
+    return res
+
+
+def run_signpath(
+    model: Union[str, Path],
+    target: str,
+    output: Optional[Union[str, Path]] = None,
+    bin_dir: Optional[Union[str, Path]] = None,
+) -> NodeEffDict:
+    """Execute signpath Go CLI and return the results as a NodeEffDict.
+
+    Args:
+        model: Path to the .bnet file.
+        target: Target node name.
+        output: Optional path to save CSV results. If None, output is captured directly.
+        bin_dir: Directory containing signpath binary. Defaults to tools/signpath.
+
+    Returns:
+        NodeEffDict with parsed results.
+    """
+    model_path = Path(model).resolve()
+    if not model_path.is_file():
+        raise FileNotFoundError(f"Model file not found: {model_path}")
+
+    if bin_dir is None:
+        bin_dir = Path(__file__).resolve().parent
+    else:
+        bin_dir = Path(bin_dir).resolve()
+
+    binary = bin_dir / "signpath"
+    if not binary.is_file():
+        # Build binary automatically if missing
+        subprocess.run(["go", "build", "-o", str(binary), "."], cwd=bin_dir, check=True)
+
+    cmd = [str(binary), "-model", str(model_path), "-target", target]
+    if output:
+        out_path = Path(output).resolve()
+        cmd.extend(["-output", str(out_path)])
+        subprocess.run(cmd, check=True)
+        return load_node_effects(out_path)
+    else:
+        cmd.extend(["-output", "-"])
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        # Parse stdout CSV directly
+        res = NodeEffDict()
+        reader = csv.DictReader(proc.stdout.splitlines())
+        for row in reader:
+            node = row["source_node"]
+            cls_name = row["classification"]
+            pl_str = row.get("path_length", "").strip()
+            path_len = int(pl_str) if pl_str else None
+
+            ns_str = row.get("net_signs", "").strip()
+            net_signs = tuple(int(s) for s in ns_str.split(";")) if ns_str else ()
+
+            p_str = row.get("paths", "").strip()
+            paths = tuple(p_str.split(";")) if p_str else ()
+
+            res[node] = NodeEff(
+                source_node=node,
+                classification=cls_name,
+                path_length=path_len,
+                net_signs=net_signs,
+                paths=paths,
+            )
+        return res

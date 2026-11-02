@@ -1,0 +1,5 @@
+source_node,classification,path_length,net_signs,paths
+N1,Activator,4,+1,N1-(-)->N2-(+)->N3-(-)->N4-(+)->N5
+N2,Repressor,3,-1,N2-(+)->N3-(-)->N4-(+)->N5
+N3,Repressor,2,-1,N3-(-)->N4-(+)->N5
+N4,Activator,1,+1,N4-(+)->N5
