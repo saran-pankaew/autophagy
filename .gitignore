@@ -4,9 +4,6 @@ tools/
 # Raw figures for the manuscript
 figures/
 
-# Folder for explaining the Boolean modeling and MaBoSS concepts
-explain/
-
 # Development folders
 analysis/dev
 model/dev
