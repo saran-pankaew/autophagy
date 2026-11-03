@@ -1,10 +1,15 @@
 """Tests for node_eff Python module."""
 
+import sys
+import tempfile
 import unittest
 from pathlib import Path
-from tools.signpath.node_eff import NodeEff, NodeEffDict, load_node_effects, run_signpath
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from signpath.node_eff import NodeEff, NodeEffDict, load_node_effects, run_signpath
 
 
 class TestNodeEff(unittest.TestCase):
@@ -32,8 +37,14 @@ class TestNodeEff(unittest.TestCase):
 
     def test_load_results_autop_digestion(self):
         csv_path = REPO_ROOT / "results" / "signpath_sept26_autop_digestion.csv"
-        self.assertTrue(csv_path.exists(), "Results CSV should exist")
-        d = load_node_effects(csv_path)
+        if csv_path.exists():
+            d = load_node_effects(csv_path)
+        else:
+            model_path = REPO_ROOT / "model" / "autophagy_september26" / "Autophagy_and_apoptosis_Sept26.bnet"
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp_csv = Path(tmpdir) / "signpath_sept26_autop_digestion.csv"
+                run_signpath(model=model_path, target="Autop_digestion", output=tmp_csv)
+                d = load_node_effects(tmp_csv)
 
         self.assertIsInstance(d, NodeEffDict)
         self.assertEqual(len(d), 118)
@@ -60,7 +71,7 @@ class TestNodeEff(unittest.TestCase):
         self.assertEqual(summary["Repressor"], 25)
 
     def test_run_signpath_cli_integration(self):
-        toy_path = REPO_ROOT / "tools" / "signpath" / "testdata" / "toy.bnet"
+        toy_path = REPO_ROOT / "signpath" / "testdata" / "toy.bnet"
         d = run_signpath(model=toy_path, target="T")
         self.assertIn("A", d)
         self.assertEqual(d["A"], "Ambiguous")

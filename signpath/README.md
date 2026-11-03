@@ -1,5 +1,5 @@
 ```Python
-from tools.signpath import load_node_effects, run_signpath
+from signpath import load_node_effects, run_signpath
 
 # Option A: Load saved results
 eff = load_node_effects("results/signpath_sept26_autop_digestion.csv")

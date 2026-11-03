@@ -5,8 +5,8 @@
 - **Code:** one file, [main.go](main.go): 170 lines, 160 of them code. Standard library only.
 - **Run it:**
   ```bash
-  cd tools/signpath && go build -o signpath .
-  ./signpath -model ../../model/autophagy_september26/Autophagy_and_apoptosis_Sept26.bnet -target Apoptosis -output out.csv
+  cd signpath && go build -o signpath .
+  ./signpath -model ../model/autophagy_september26/Autophagy_and_apoptosis_Sept26.bnet -target Apoptosis -output out.csv
   bash run_tests.sh   # builds the tool and runs every test
   ```
 

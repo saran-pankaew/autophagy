@@ -1,3 +1,3 @@
-module autophagy/tools/signpath
+module autophagy/signpath
 
 go 1.22

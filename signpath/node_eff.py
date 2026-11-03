@@ -194,7 +194,7 @@ def run_signpath(
         model: Path to the .bnet file.
         target: Target node name.
         output: Optional path to save CSV results. If None, output is captured directly.
-        bin_dir: Directory containing signpath binary. Defaults to tools/signpath.
+        bin_dir: Directory containing signpath binary. Defaults to signpath/.
 
     Returns:
         NodeEffDict with parsed results.
