@@ -99,9 +99,25 @@ func paths(u, target string, out map[string][]edge, dist map[string]int) (ps []s
 	return ps, signs
 }
 
+// parseList splits a comma-separated node list and checks every name exists in nodes.
+func parseList(raw string, nodes map[string]bool, kind string) map[string]bool {
+	set := map[string]bool{}
+	for _, s := range strings.Split(raw, ",") {
+		if s = strings.TrimSpace(s); s != "" {
+			if !nodes[s] {
+				die(2, "%s %q not found in model", kind, s)
+			}
+			set[s] = true
+		}
+	}
+	return set
+}
+
 func main() {
 	model := flag.String("model", "", "path to .bnet file (required)")
 	target := flag.String("target", "", "target node (required)")
+	source := flag.String("source", "", "comma-separated source node(s) (default: all other nodes)")
+	exclude := flag.String("exclude", "", "comma-separated node(s) to exclude from paths")
 	output := flag.String("output", "results.csv", "output CSV path, '-' for stdout")
 	flag.Parse()
 	if *model == "" || *target == "" {
@@ -112,6 +128,19 @@ func main() {
 	if !nodes[*target] {
 		die(2, "target %q not found in model", *target)
 	}
+	srcFilter := parseList(*source, nodes, "source")
+	excl := parseList(*exclude, nodes, "excluded node")
+	if srcFilter[*target] {
+		die(2, "source %q cannot equal target", *target)
+	}
+	if excl[*target] {
+		die(2, "cannot exclude target %q", *target)
+	}
+	for s := range srcFilter {
+		if excl[s] {
+			die(2, "cannot exclude source %q", s)
+		}
+	}
 	out, in := map[string][]edge{}, map[string][]edge{}
 	for _, e := range edges {
 		out[e.from], in[e.to] = append(out[e.from], e), append(in[e.to], e)
@@ -119,7 +148,7 @@ func main() {
 	dist := map[string]int{*target: 0} // reverse BFS from the target
 	for q := []string{*target}; len(q) > 0; q = q[1:] {
 		for _, e := range in[q[0]] {
-			if _, ok := dist[e.from]; !ok {
+			if _, ok := dist[e.from]; !ok && !excl[e.from] {
 				dist[e.from] = dist[q[0]] + 1
 				q = append(q, e.from)
 			}
@@ -127,7 +156,7 @@ func main() {
 	}
 	var srcs []string
 	for v := range nodes {
-		if v != *target {
+		if v != *target && !excl[v] && (len(srcFilter) == 0 || srcFilter[v]) {
 			srcs = append(srcs, v)
 		}
 	}

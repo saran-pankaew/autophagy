@@ -24,4 +24,13 @@ new_eff = run_signpath(
     model="model/autophagy_september26/Autophagy_and_apoptosis_Sept26.bnet",
     target="Autop_digestion"
 )
+
+# Option C: Query a specific (source -> target) pair while excluding intermediate relay nodes
+pair_eff = run_signpath(
+    model="model/autophagy_september26/Autophagy_and_apoptosis_Sept26.bnet",
+    target="MTOR",
+    source="ULK1",
+    exclude=["PRKA"],
+)
+print(pair_eff["ULK1"])                  # -> 'Repressor' (len 8, avoiding PRKA)
 ```

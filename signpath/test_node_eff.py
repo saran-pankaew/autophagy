@@ -79,6 +79,20 @@ class TestNodeEff(unittest.TestCase):
         self.assertEqual(d["D"], "Activator")
         self.assertEqual(d["K"], "Unreachable")
 
+    def test_source_and_exclude_flags(self):
+        toy_path = REPO_ROOT / "signpath" / "testdata" / "toy.bnet"
+        # Excluding C removes the negative branch A-(-)->C->D->T, leaving A-(+)->B->D->T
+        d = run_signpath(model=toy_path, target="T", source="A", exclude=["C"])
+        self.assertEqual(list(d.keys()), ["A"])
+        self.assertEqual(d["A"], "Activator")
+        self.assertEqual(d["A"].path_length, 3)
+        self.assertEqual(d["A"].paths, ("A-(+)->B-(+)->D-(+)->T",))
+
+        # Excluding both B and C makes A unreachable
+        d_unreach = run_signpath(model=toy_path, target="T", source="A", exclude=["B", "C"])
+        self.assertEqual(d_unreach["A"], "Unreachable")
+        self.assertIsNone(d_unreach["A"].path_length)
+
 
 if __name__ == "__main__":
     unittest.main()

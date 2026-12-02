@@ -182,9 +182,20 @@ def load_node_effects(csv_path: Union[str, Path]) -> NodeEffDict:
     return res
 
 
+def _format_node_arg(val: Optional[Union[str, Sequence[str]]]) -> str:
+    """Normalize a single node name or sequence of node names to a comma-separated string."""
+    if val is None:
+        return ""
+    if isinstance(val, str):
+        return val.strip()
+    return ",".join(s.strip() for s in val if s and s.strip())
+
+
 def run_signpath(
     model: Union[str, Path],
     target: str,
+    source: Optional[Union[str, Sequence[str]]] = None,
+    exclude: Optional[Union[str, Sequence[str]]] = None,
     output: Optional[Union[str, Path]] = None,
     bin_dir: Optional[Union[str, Path]] = None,
 ) -> NodeEffDict:
@@ -193,6 +204,8 @@ def run_signpath(
     Args:
         model: Path to the .bnet file.
         target: Target node name.
+        source: Optional source node name (or sequence of names) to filter to.
+        exclude: Optional node name (or sequence of names) to exclude from paths.
         output: Optional path to save CSV results. If None, output is captured directly.
         bin_dir: Directory containing signpath binary. Defaults to signpath/.
 
@@ -214,6 +227,12 @@ def run_signpath(
         subprocess.run(["go", "build", "-o", str(binary), "."], cwd=bin_dir, check=True)
 
     cmd = [str(binary), "-model", str(model_path), "-target", target]
+    src_arg = _format_node_arg(source)
+    if src_arg:
+        cmd.extend(["-source", src_arg])
+    excl_arg = _format_node_arg(exclude)
+    if excl_arg:
+        cmd.extend(["-exclude", excl_arg])
     if output:
         out_path = Path(output).resolve()
         cmd.extend(["-output", str(out_path)])
